@@ -84,42 +84,67 @@ const projects = [
 const services = [
   {
     number: "01",
-    title: "Brand identity design",
-    lead: "Build a visual identity people understand, remember, and trust.",
+    title: "Custom logo design",
+    lead: "A focused, memorable logo built for confident use across your brand.",
     description:
-      "Brand strategy and visual identity design for startups and growing businesses that need a distinct position and a practical system built to last.",
+      "A custom logo design service for businesses that need a strong visual mark without the cost or scope of a complete brand identity system.",
+    price: "$750",
+    timeline: "2 weeks",
     deliverables: [
-      "Positioning and creative direction",
-      "Logo and identity system",
-      "Typography and color",
-      "Practical brand guidelines",
+      "Custom logo concept",
+      "Refined final logo",
+      "Export-ready logo files",
+      "Affinity source file",
     ],
+    href: "https://contra.com/s/cAAlMkoU-custom-logo-design-delivered-in-2-weeks",
   },
   {
     number: "02",
-    title: "Website design & development",
-    lead: "Turn your brand into a clear, credible website that brings in clients.",
+    title: "React & Tailwind static website",
+    lead: "A fast, responsive marketing site that gives your business a credible home online.",
     description:
-      "Marketing website strategy, UX design, and responsive React development that explain your value quickly and make the next step obvious.",
+      "Design and development for a polished static website built with React and Tailwind. Ideal for portfolios, landing pages, and service businesses that do not need accounts or server-side features.",
+    price: "$1,500",
+    timeline: "2 weeks",
     deliverables: [
-      "Site strategy and content hierarchy",
-      "Responsive UX and visual design",
-      "React implementation",
-      "Technical SEO foundation",
+      "Responsive custom design",
+      "React and Tailwind build",
+      "Contact and inquiry flow",
+      "Launch-ready source files",
     ],
+    href: "https://contra.com/s/WeqENYbW-react-and-tailwind-static-website-development",
   },
   {
     number: "03",
-    title: "Creative direction & campaigns",
-    lead: "Keep every expression of the brand moving in one direction.",
+    title: "Facebook & Google ad creative",
+    lead: "Three placement-ready ad designs shaped for clear, fast campaign testing.",
     description:
-      "Ongoing or project-based creative direction for product launches, marketing campaigns, content, and the design systems your team uses every day.",
+      "Static campaign creative supplied in square, tall, and wide formats. Ideogram 4 may be used for controlled asset creation, with a no-AI option available on request.",
+    price: "$200",
+    timeline: "1 week",
     deliverables: [
-      "Launch and campaign concepts",
-      "Content design systems",
-      "Art direction",
-      "Production-ready brand assets",
+      "Square 1:1 variation",
+      "Tall 4:5 variation",
+      "Wide 1.91:1 variation",
+      "PNG and Affinity source files",
     ],
+    href: "https://contra.com/s/qc7eW22Z-facebook-and-google-ad-creative-3-variations",
+  },
+  {
+    number: "04",
+    title: "YouTube thumbnail A/B test pack",
+    lead: "Three thumbnail directions designed to reveal what earns your audience’s click.",
+    description:
+      "A focused set of three thumbnails for one video. Variations can use subtle changes or completely different concepts depending on what you want to test.",
+    price: "$150",
+    timeline: "1 week",
+    deliverables: [
+      "Three thumbnail designs",
+      "A/B testing variations",
+      "YouTube-ready PNG files",
+      "Editable Affinity source file",
+    ],
+    href: "https://contra.com/s/Nko6rFXg-you-tube-thumbnail-ab-test-pack-3-designs",
   },
 ];
 
@@ -266,7 +291,6 @@ export default function App() {
 
       <header className="site-header">
         <a className="brand-lockup" href="#top" aria-label="Jonathan Swanson — home">
-          <span className="brand-monogram" aria-hidden="true">JS</span>
           <span className="brand-name">
             Jonathan Swanson
             <small>Brand identity & web design</small>
@@ -328,11 +352,19 @@ export default function App() {
 
         <section className="proof-strip" aria-label="Contra profile highlights">
           <div className="rating-proof">
-            <span className="rating-stars" aria-label="Five out of five stars">★★★★★</span>
-            <strong>5.0 / 5</strong>
-            <span>Five-star client rating</span>
+            <span className="rating-stars" aria-label="Five out of five stars">
+              <span aria-hidden="true">★</span>
+              <span aria-hidden="true">★</span>
+              <span aria-hidden="true">★</span>
+              <span aria-hidden="true">★</span>
+              <span aria-hidden="true">★</span>
+            </span>
+            <div className="rating-detail">
+              <strong>5.0 / 5</strong>
+              <span>Five-star client rating</span>
+            </div>
           </div>
-          <div><strong>3×</strong><span>Hired on Contra</span></div>
+          <div><strong>4×</strong><span>Hired on Contra</span></div>
           <div><strong>$1k+</strong><span>Verified earnings</span></div>
           <p>Strategy, identity, and web—built as one clear system.</p>
         </section>
@@ -340,23 +372,32 @@ export default function App() {
         <section className="services page-shell" id="services" aria-labelledby="services-title">
           <header className="section-heading">
             <p className="section-label">Services</p>
-            <h2 id="services-title">Brand identity, web design, and creative direction services.</h2>
+            <h2 id="services-title">Focused design services with a clear scope and price.</h2>
             <p>
-              Hire me for a complete brand and website system or for the focused
-              design service that will create the most momentum right now.
+              Choose a ready-to-book service for your logo, website, paid ads,
+              or YouTube channel. Every package links directly to Contra.
             </p>
           </header>
 
           <div className="service-grid">
             {services.map((service) => (
               <article className="service-card" key={service.number} data-scaffold>
-                <div className="service-number">{service.number}</div>
+                <div className="service-card-topline">
+                  <span className="service-number">{service.number}</span>
+                  <span>{service.timeline}</span>
+                </div>
                 <h3>{service.title}</h3>
                 <strong>{service.lead}</strong>
                 <p>{service.description}</p>
                 <ul>
                   {service.deliverables.map((item) => <li key={item}>{item}</li>)}
                 </ul>
+                <div className="service-card-footer">
+                  <span className="service-price">From {service.price}</span>
+                  <a href={service.href} target="_blank" rel="noreferrer">
+                    View service <Arrow />
+                  </a>
+                </div>
               </article>
             ))}
           </div>
