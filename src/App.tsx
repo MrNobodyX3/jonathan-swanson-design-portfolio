@@ -3,8 +3,7 @@ import { useEffect, useRef } from "react";
 const contraUrl =
   "https://contra.com/jon_swanson_oqkbgrd5/work?r=jon_swanson_oqkbgrd5";
 
-const contactUrl =
-  "https://contra.com/jon_swanson_oqkbgrd5?startInquiry=true";
+const bookingUrl = "https://calendar.app.google/noUa8mx8HAF2pE667";
 
 const projects = [
   {
@@ -590,14 +589,22 @@ export default function App() {
             <h2 id="contact-title">Need a brand identity or marketing website?</h2>
             <div className="contact-copy">
               <p>
-                Share what you’re building and what needs to change. Start a project
-                through Contra for brand identity, web design, or creative direction.
+                Let’s talk through what you’re building and what needs to change.
+                Choose a time that works for you and we’ll take it from there.
               </p>
               <ul className="contact-assurances" aria-label="What happens next">
                 <li>No polished brief required</li>
                 <li>Clear scope before work begins</li>
                 <li>Direct collaboration throughout</li>
               </ul>
+              <a
+                className="primary-button"
+                href={bookingUrl}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Book a call <Arrow />
+              </a>
             </div>
           </div>
         </section>
@@ -619,14 +626,14 @@ export default function App() {
       <a
         className="floating-contact is-prominent"
         ref={floatingContactRef}
-        href={contactUrl}
+        href={bookingUrl}
         target="_blank"
         rel="noreferrer"
-        aria-label="Contact Jonathan Swanson through Contra"
+        aria-label="Book a call with Jonathan Swanson"
       >
         <span>
-          <strong>Contact me</strong>
-          <small>5.0★ rating · Start on Contra</small>
+          <strong>Book a call</strong>
+          <small>Pick a time that works</small>
         </span>
         <Arrow />
       </a>
