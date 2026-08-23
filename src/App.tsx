@@ -145,6 +145,24 @@ const services = [
     ],
     href: "https://contra.com/s/Nko6rFXg-you-tube-thumbnail-ab-test-pack-3-designs",
   },
+  {
+    number: "05",
+    label: "05 · Bookkeeping",
+    featured: true,
+    title: "QuickBooks Online bookkeeping, payroll & cleanup",
+    lead: "Accurate, organized QuickBooks Online support for small businesses and growing teams.",
+    description:
+      "Intuit-trained support for setup, cleanup, reconciliations, payroll records, accounts receivable and payable, transaction categorization, and recurring automation rules. Bookkeeping and financial-record support only; not CPA or tax-advice services.",
+    price: "$600/week",
+    timeline: "Weekly or monthly",
+    deliverables: [
+      "QuickBooks Online setup or cleanup",
+      "Reconciled and categorized transactions",
+      "Payroll and merchant-payment records",
+      "Clear records for your accountant or tax professional",
+    ],
+    href: "https://contra.com/s/OremUZAe-quick-books-online-bookkeeping-payroll-and-cleanup",
+  },
 ];
 
 const process = [
@@ -169,10 +187,32 @@ function Arrow() {
   return <span aria-hidden="true">↗</span>;
 }
 
+function ContraHireMeButton() {
+  useEffect(() => {
+    if (document.getElementById("contra-hire-me-sdk")) return;
+
+    const script = document.createElement("script");
+    script.id = "contra-hire-me-sdk";
+    script.async = true;
+    script.src = "https://contra.com/static/embed/sdk.js";
+    script.charset = "utf-8";
+    document.body.appendChild(script);
+  }, []);
+
+  return (
+    <div
+      className="contra-hire-me-button"
+      data-analyticsUserId="5d036abb-0eec-4b66-9a3a-9a7655c50202"
+      data-theme="light"
+      data-username="jon_swanson_oqkbgrd5"
+    />
+  );
+}
+
 export default function App() {
   const cursorFieldRef = useRef<HTMLDivElement>(null);
   const scaffoldRef = useRef<HTMLDivElement>(null);
-  const floatingContactRef = useRef<HTMLAnchorElement>(null);
+  const floatingContactRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const field = cursorFieldRef.current;
@@ -278,6 +318,26 @@ export default function App() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    const callToAction = floatingContactRef.current;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!callToAction || reducedMotion.matches) return;
+
+    let timer = 0;
+    const scheduleBounce = () => {
+      const delay = 5000 + Math.random() * 10000;
+      timer = window.setTimeout(() => {
+        callToAction.classList.remove("is-bouncing");
+        void callToAction.offsetWidth;
+        callToAction.classList.add("is-bouncing");
+        scheduleBounce();
+      }, delay);
+    };
+
+    scheduleBounce();
+    return () => window.clearTimeout(timer);
+  }, []);
+
   return (
     <>
       <div className="ambient-bands" aria-hidden="true" />
@@ -371,18 +431,23 @@ export default function App() {
         <section className="services page-shell" id="services" aria-labelledby="services-title">
           <header className="section-heading">
             <p className="section-label">Services</p>
-            <h2 id="services-title">Focused design services with a clear scope and price.</h2>
+            <h2 id="services-title">Focused creative and operational services with a clear scope and price.</h2>
             <p>
               Choose a ready-to-book service for your logo, website, paid ads,
-              or YouTube channel. Every package links directly to Contra.
+              YouTube channel, or QuickBooks Online bookkeeping. Every package links
+              directly to Contra.
             </p>
           </header>
 
           <div className="service-grid">
             {services.map((service) => (
-              <article className="service-card" key={service.number} data-scaffold>
+              <article
+                className={`service-card${service.featured ? " service-card--featured" : ""}`}
+                key={service.number}
+                data-scaffold
+              >
                 <div className="service-card-topline">
-                  <span className="service-number">{service.number}</span>
+                  <span className="service-number">{service.label ?? service.number}</span>
                   <span>{service.timeline}</span>
                 </div>
                 <h3>{service.title}</h3>
@@ -623,20 +688,13 @@ export default function App() {
         </div>
       </footer>
 
-      <a
+      <div
         className="floating-contact is-prominent"
         ref={floatingContactRef}
-        href={bookingUrl}
-        target="_blank"
-        rel="noreferrer"
-        aria-label="Book a call with Jonathan Swanson"
+        aria-label="Hire Jonathan Swanson on Contra"
       >
-        <span>
-          <strong>Book a call</strong>
-          <small>Pick a time that works</small>
-        </span>
-        <Arrow />
-      </a>
+        <ContraHireMeButton />
+      </div>
     </>
   );
 }
